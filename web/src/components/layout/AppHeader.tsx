@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, History, Image, Map, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import { useMapApp } from "../../app/MapAppProvider";
@@ -6,11 +6,11 @@ import { paths } from "../../app/paths";
 import { cn } from "../ui/cn";
 
 const TABS = [
-  { to: paths.map, label: "Mapa", icon: Map },
-  { to: paths.geotiff, label: "GeoTIFF", icon: Image },
-  { to: paths.results, label: "Resultados", icon: BarChart3 },
-  { to: paths.history, label: "Historial", icon: History },
-  { to: paths.docs, label: "Docs", icon: BookOpen },
+  { to: paths.map, label: "Mapa" },
+  { to: paths.geotiff, label: "GeoTIFF" },
+  { to: paths.results, label: "Resultados" },
+  { to: paths.history, label: "Historial" },
+  { to: paths.docs, label: "Docs" },
 ] as const;
 
 export default function AppHeader() {
@@ -100,7 +100,7 @@ export default function AppHeader() {
       </nav>
       <button
         type="button"
-        className="ml-auto inline-flex size-[44px] cursor-pointer items-center justify-center rounded-none border border-line bg-paper p-0 text-ink sm:hidden"
+        className="ml-auto inline-flex size-[44px] cursor-pointer items-center justify-center rounded-none border-0 bg-transparent p-0 text-ink sm:hidden"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -111,28 +111,24 @@ export default function AppHeader() {
       {open ? (
         <nav
           id={menuId}
-          className="tune-menu fixed inset-x-0 bottom-0 top-[64px] z-[790] flex flex-col bg-paper px-4 pt-2 sm:hidden"
+          className="tune-menu fixed inset-x-0 top-[64px] z-[790] flex h-[calc(100dvh-64px)] flex-col items-center justify-around bg-paper sm:hidden"
           aria-label="Navegación principal"
         >
-          {TABS.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <NavLink
-                key={tab.to}
-                to={tab.to}
-                onClick={go}
-                className={({ isActive }) =>
-                  cn(
-                    "flex min-h-[56px] items-center gap-3 border-b border-line px-2 text-[18px] font-medium tracking-[-0.02em] text-ink no-underline",
-                    isActive ? "bg-accent-soft" : "bg-transparent",
-                  )
-                }
-              >
-                <Icon size={22} aria-hidden />
-                {tab.label}
-              </NavLink>
-            );
-          })}
+          {TABS.map((tab) => (
+            <NavLink
+              key={tab.to}
+              to={tab.to}
+              onClick={go}
+              className={({ isActive }) =>
+                cn(
+                  "inline-flex min-h-[44px] items-center px-3 text-[18px] tracking-[-0.02em] text-ink no-underline",
+                  isActive ? "font-semibold" : "font-medium",
+                )
+              }
+            >
+              {tab.label}
+            </NavLink>
+          ))}
         </nav>
       ) : null}
     </header>

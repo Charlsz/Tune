@@ -59,7 +59,7 @@ function MapAppShell() {
       ) : (
         <main
           className={cn(
-            "relative flex overflow-hidden max-sm:flex-col",
+            "relative z-0 flex overflow-hidden max-sm:flex-col",
             "h-[calc(100dvh-64px)] min-[640px]:h-[calc(100dvh-72px)] lg:h-[calc(100dvh-64px)]",
           )}
         >
