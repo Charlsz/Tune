@@ -53,7 +53,7 @@ export default function VisualizationControls({
                 agreeDisabled ? "Sin capa GFM para esta zona/fecha" : undefined
               }
               className={cn(
-                "flex-1 cursor-pointer rounded-sm border-0 px-1.5 py-2.5 text-sm",
+                "flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-sm border-0 px-1.5 py-2.5 text-sm",
                 "max-xl:text-[15px] max-lg:text-xs max-sm:text-sm",
                 "disabled:cursor-not-allowed disabled:opacity-35",
                 pressed
@@ -78,7 +78,7 @@ export default function VisualizationControls({
       />
 
       <div className="pb-4 pt-1">
-        <label className="flex items-center gap-3 text-sm max-xl:text-[15px] max-lg:text-xs max-sm:text-sm">
+        <label className="flex min-h-[44px] items-center gap-3 text-sm max-xl:text-[15px] max-lg:text-xs max-sm:text-sm">
           <span
             className={cn(
               "size-6 shrink-0 rounded-none",
@@ -114,7 +114,7 @@ export default function VisualizationControls({
             type="range"
             min="0"
             max="100"
-            className="mt-2 mb-0 h-1.5 w-full accent-ink"
+            className="tune-range mb-0 w-full"
             value={s.opacity * 100}
             onChange={(e) => onView({ opacity: +e.target.value / 100 })}
           />

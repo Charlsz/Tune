@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useMapApp } from "../../app/MapAppProvider";
 import {
@@ -92,6 +93,7 @@ export default function AnalyzeRunning() {
   );
 
   const activeIdx = STEPS.findIndex((s) => s.id === phase);
+  const phaseLabel = STEPS[activeIdx]?.label ?? "Preparar";
   const sceneLabel = total === 1 ? "Archivo" : scene === "before" ? "Antes" : "Después";
   const sceneIndex = total === 1 ? 1 : scene === "before" ? 1 : 2;
   const fetchPct =
@@ -104,21 +106,20 @@ export default function AnalyzeRunning() {
           ),
         )
       : null;
+  const liveDetail = analyzeProgress?.detail?.trim();
 
   return (
-    <div
-      className="my-5 animate-fade-up rounded-sm bg-accent-soft  p-5"
-      role="status"
-      aria-live="polite"
-    >
-      <div className="mb-4 flex items-center gap-3">
-        <span className="tune-spinner shrink-0" aria-hidden />
-        <div className="min-w-0">
-          <p className="m-0 text-[13px] font-medium text-ink">Analizando…</p>
-          <p className="m-0 mt-1 text-[11px] text-fg-muted">
-            Escena {sceneIndex}/{total} · {sceneLabel}
-            {analyzeProgress?.detail ? ` — ${analyzeProgress.detail}` : ""}
-          </p>
+    <div className="my-5 rounded-sm bg-accent-soft p-5">
+      <div role="status" aria-live="polite">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="tune-spinner shrink-0" aria-hidden />
+          <div className="min-w-0">
+            <p className="m-0 text-[13px] font-medium text-ink">Analizando…</p>
+            <p className="m-0 mt-1 text-[12px] text-fg-muted">
+              Escena {sceneIndex}/{total} · {sceneLabel} — {phaseLabel}
+              {liveDetail ? ` — ${liveDetail}` : ""}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -126,27 +127,38 @@ export default function AnalyzeRunning() {
         {STEPS.map((s, i) => {
           const status =
             i < activeIdx ? "done" : i === activeIdx ? "active" : "pending";
+          const showProgress = status === "active" && fetchPct != null;
           return (
-            <li key={s.id} className="flex items-center gap-2.5 text-[12px]">
+            <li
+              key={s.id}
+              className="flex items-center gap-2.5 text-[12px]"
+              aria-current={status === "active" ? "step" : undefined}
+              role={showProgress ? "progressbar" : undefined}
+              aria-valuemin={showProgress ? 0 : undefined}
+              aria-valuemax={showProgress ? 100 : undefined}
+              aria-valuenow={showProgress ? fetchPct : undefined}
+              aria-valuetext={showProgress ? `${s.label}, ${fetchPct}%` : undefined}
+            >
               <span
                 className={cn(
                   "flex size-4 shrink-0 items-center justify-center rounded-full border text-[9px]",
                   status === "done" && "border-ink bg-ink text-paper",
                   status === "active" && "border-ink bg-paper text-ink",
-                  status === "pending" && "border-line bg-paper text-fg-soft",
+                  status === "pending" && "border-line bg-paper text-fg-muted",
                 )}
+                aria-hidden
               >
-                {status === "done" ? "✓" : i + 1}
+                {status === "done" ? <Check size={12} /> : i + 1}
               </span>
               <span
                 className={cn(
                   status === "active" && "font-medium text-ink",
-                  status === "pending" && "text-fg-soft",
+                  status === "pending" && "text-fg-muted",
                   status === "done" && "text-fg-muted",
                 )}
               >
                 {s.label}
-                {status === "active" && fetchPct != null ? ` · ${fetchPct}%` : ""}
+                {showProgress ? ` · ${fetchPct}%` : ""}
               </span>
             </li>
           );
@@ -165,7 +177,7 @@ export default function AnalyzeRunning() {
           <strong className="font-medium text-fg">{formatRemain(remain)}</strong>
         </span>
       </div>
-      <p className="mb-0 mt-3 text-[10px] leading-snug text-fg-soft">
+      <p className="mb-0 mt-3 text-[12px] leading-snug text-fg-muted">
         En CPU la primera corrida descarga el modelo; puede tardar varios minutos.
       </p>
     </div>

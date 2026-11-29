@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Scan } from "lucide-react";
+import { ArrowRight, MapPin, Scan, Search } from "lucide-react";
 import { useMapApp } from "../../app/MapAppProvider";
 import {
   aoiHeadline,
@@ -11,7 +11,16 @@ import { btnOutline, btnOutlineSelected, btnPrimary } from "../ui/classes";
 import FadeIn from "../ui/FadeIn";
 
 export default function AreaStep() {
-  const { state, drawing, setDrawing, dispatch, maxSideKm } = useMapApp();
+  const {
+    state,
+    drawing,
+    setDrawing,
+    dispatch,
+    maxSideKm,
+    finderOpen,
+    setFinderOpen,
+    setSearchOpen,
+  } = useMapApp();
   const headline = aoiHeadline(state.label, state.aoi);
   const km2 = formatAoiKm2(state.aoi);
   const sideKm = aoiLongSideKm(state.aoi);
@@ -41,10 +50,10 @@ export default function AreaStep() {
         </div>
       </div>
       <p className="mb-5 mt-0 text-[12px] leading-relaxed text-fg-muted">
-        Busca un lugar arriba, pega coordenadas o dibuja el rectángulo. El
-        catálogo admite hasta {maxSideKm} km en el lado más largo: un cuadrado
-        de ese lado son {maxSquare} km². Arriba ves la superficie de este
-        recorte y su lado frente a ese máximo.
+        El área ya está en el mapa. Busca otro lugar, pega coordenadas o dibuja
+        el rectángulo. El catálogo admite hasta {maxSideKm} km en el lado más
+        largo: un cuadrado de ese lado son {maxSquare} km². Arriba ves la
+        superficie de este recorte y su lado frente a ese máximo.
       </p>
       {tooBig ? (
         <p role="alert" className="mb-3 text-[13px] leading-snug text-danger">
@@ -54,8 +63,26 @@ export default function AreaStep() {
       ) : null}
       <button
         type="button"
-        className={drawing ? btnOutlineSelected : btnOutline}
-        onClick={() => setDrawing(!drawing)}
+        className={finderOpen ? btnOutlineSelected : btnOutline}
+        aria-expanded={finderOpen}
+        onClick={() => {
+          const next = !finderOpen;
+          setDrawing(false);
+          setFinderOpen(next);
+          setSearchOpen(next);
+        }}
+      >
+        <Search size={17} />
+        {finderOpen ? "Cerrar búsqueda" : "Buscar lugar"}
+      </button>
+      <button
+        type="button"
+        className={`${drawing ? btnOutlineSelected : btnOutline} mt-2`}
+        onClick={() => {
+          setFinderOpen(false);
+          setSearchOpen(false);
+          setDrawing(!drawing);
+        }}
       >
         <Scan size={17} />
         {drawing ? "Cancelar dibujo" : "Dibujar en el mapa"}

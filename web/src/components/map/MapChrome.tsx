@@ -28,6 +28,7 @@ export default function MapChrome() {
     toggleFullscreen,
     patch,
     maxSideKm,
+    finderOpen,
   } = useMapApp();
   const navigate = useNavigate();
 
@@ -41,9 +42,17 @@ export default function MapChrome() {
     state.result?.label ?? state.label,
     state.result?.aoi ?? state.aoi,
   );
+  const searchVisible = state.step === "area" && finderOpen;
 
   return (
-    <div className="relative order-2 min-w-0 flex-1 max-sm:order-1 max-sm:h-[48dvh] max-sm:min-h-[360px] max-sm:flex-none">
+    <div
+      className={cn(
+        "relative order-2 min-w-0 flex-1 max-sm:order-1",
+        panelOpen
+          ? "max-sm:h-[42dvh] max-sm:max-h-[360px] max-sm:min-h-[220px] max-sm:flex-none"
+          : "max-sm:min-h-0 max-sm:flex-1",
+      )}
+    >
       <MapView
         state={state}
         drawing={drawing}
@@ -54,14 +63,20 @@ export default function MapChrome() {
       />
       <MapStatusBanner />
       {viewingActive ? (
-        <div className="absolute top-6 left-1/2 z-[605] flex max-w-[min(90%,22rem)] -translate-x-1/2 items-center gap-2 truncate rounded-sm border border-line bg-paper px-3 py-2 text-[10px] text-fg shadow-[0_3px_12px_#15324815] max-sm:top-[4.25rem]">
-          <span className="truncate">
-            <span className="text-fg-soft">Viendo · </span>
+        <div
+          className={cn(
+            "absolute left-1/2 z-[605] flex w-max max-w-[min(90%,22rem)] -translate-x-1/2 items-center gap-2 rounded-sm border border-line bg-paper px-3 py-1 text-[13px] text-fg shadow-[0_3px_12px_#15324815]",
+            "max-sm:left-3.5 max-sm:w-[calc(100%-6.5rem)] max-sm:max-w-none max-sm:translate-x-0",
+            searchVisible ? "top-[5.25rem]" : "top-4 max-sm:top-3.5",
+          )}
+        >
+          <span className="min-w-0">
+            <span className="text-fg-muted">Viendo · </span>
             <span className="font-medium text-ink">{viewingLabel}</span>
           </span>
           <button
             type="button"
-            className="shrink-0 cursor-pointer rounded-none border-0 bg-transparent p-0 text-[10px] font-medium text-ink underline-offset-2 hover:underline"
+            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center rounded-none border-0 bg-transparent px-2 text-[13px] font-medium text-ink underline-offset-2 hover:underline"
             onClick={() => navigate(paths.results)}
           >
             Resultados
@@ -69,7 +84,7 @@ export default function MapChrome() {
         </div>
       ) : null}
       {state.result ? (
-        <div className="absolute bottom-6 left-6 z-[600] max-w-[min(90%,16rem)] max-lg:left-4 max-sm:bottom-[4.5rem] max-sm:left-3.5">
+        <div className="absolute bottom-6 left-6 z-[600] max-w-[min(90%,16rem)] max-lg:left-4 max-sm:bottom-3.5 max-sm:left-3.5 max-sm:max-w-[calc(100%-4.5rem)]">
           <MapLegend
             mode={state.mode}
             mask={state.mask}
@@ -94,7 +109,7 @@ export default function MapChrome() {
           type="button"
           aria-label={panelOpen ? "Ocultar panel" : "Mostrar panel"}
           aria-pressed={panelOpen}
-          className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line bg-paper p-0 text-fg shadow-[0_3px_12px_#15324815] max-sm:size-10"
+          className="flex size-[44px] cursor-pointer items-center justify-center rounded-md border border-line bg-paper p-0 text-fg shadow-[0_3px_12px_#15324815]"
           onClick={() => setPanelOpen(!panelOpen)}
         >
           <Layers size={24} />
@@ -104,21 +119,23 @@ export default function MapChrome() {
           aria-label={
             fullscreen ? "Salir de pantalla completa" : "Pantalla completa"
           }
-          className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-line bg-paper p-0 text-fg shadow-[0_3px_12px_#15324815] max-sm:size-10"
+          className="flex size-[44px] cursor-pointer items-center justify-center rounded-md border border-line bg-paper p-0 text-fg shadow-[0_3px_12px_#15324815]"
           onClick={() => void toggleFullscreen()}
         >
           {fullscreen ? <Minimize size={24} /> : <Maximize size={24} />}
         </button>
       </div>
       <div
-        className="absolute top-6 right-[5.5rem] z-[650] flex rounded-sm border border-line bg-paper p-0.5 shadow-[0_2px_8px_#15324812] max-sm:top-auto max-sm:right-auto max-sm:bottom-6 max-sm:left-3.5"
+        className="absolute top-6 right-[5.5rem] z-[650] flex rounded-sm border border-line bg-paper p-0.5 shadow-[0_2px_8px_#15324812] max-sm:hidden"
+        role="group"
         aria-label="Variante"
       >
         <button
           type="button"
           aria-pressed={state.variant === "floating"}
+          aria-label="Panel flotante"
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 px-2 py-1.5 text-[10px]",
+            "inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-sm border-0 px-2 py-1.5 text-[10px]",
             state.variant === "floating"
               ? "bg-accent-soft text-ink"
               : "bg-transparent text-fg-muted",
@@ -130,8 +147,9 @@ export default function MapChrome() {
         <button
           type="button"
           aria-pressed={state.variant === "sidebar"}
+          aria-label="Panel lateral"
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1 rounded-sm border-0 px-2 py-1.5 text-[10px]",
+            "inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-sm border-0 px-2 py-1.5 text-[10px]",
             state.variant === "sidebar"
               ? "bg-accent-soft text-ink"
               : "bg-transparent text-fg-muted",

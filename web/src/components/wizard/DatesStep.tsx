@@ -30,7 +30,7 @@ export default function DatesStep() {
         <span className="truncate">{state.label}</span>
         <button
           type="button"
-          className="ml-auto cursor-pointer rounded-none border-0 bg-transparent p-1 text-[11px] text-[#3965cc]"
+          className="ml-auto inline-flex min-h-[44px] cursor-pointer items-center rounded-none border-0 bg-transparent px-2 text-[13px] font-medium text-ink"
           onClick={() => dispatch({ type: "step", step: "area" })}
         >
           Cambiar
@@ -54,7 +54,7 @@ export default function DatesStep() {
               i === 0 ? "Inicio semana Antes" : "Inicio semana Después"
             }
             type="date"
-            className="min-w-0 rounded-sm border border-line bg-paper px-3 py-3 text-fg transition-colors focus:border-ink"
+            className="min-w-0 rounded-sm border border-line bg-paper px-3 py-3 text-fg transition-colors focus:border-ink max-lg:text-[16px]"
             value={d}
             onChange={(e) => {
               bumpTokens();

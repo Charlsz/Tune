@@ -14,7 +14,7 @@ export default function ScenesStep() {
     <FadeIn>
       <button
         type="button"
-        className={btnText}
+        className={`${btnText} min-h-[44px] px-1 text-[13px]`}
         onClick={() => dispatch({ type: "step", step: "dates" })}
       >
         <ArrowLeft size={14} /> Semanas
@@ -43,7 +43,7 @@ export default function ScenesStep() {
         <section className="my-4 mb-6" key={i}>
           <h2 className="mb-2 text-[13px] font-semibold">
             {i === 0 ? "Antes" : "Después"}{" "}
-            <span className="mt-1.5 block text-[11px] font-normal text-fg-soft">
+            <span className="mt-1.5 block text-[11px] font-normal text-fg-muted">
               {formatWeekRange(state.dates[i], formatDate)}
             </span>
           </h2>
@@ -90,7 +90,7 @@ export default function ScenesStep() {
                     <strong className="text-[11px] font-medium">
                       {formatDate(scene.datetime)}
                     </strong>
-                    <span className="mt-0.5 block text-[10px] tabular-nums text-fg-soft">
+                    <span className="mt-0.5 block text-[10px] tabular-nums text-fg-muted">
                       {cloud != null ? `Nubes ${cloud}%` : "Nubes —"}
                       {fill != null ? (
                         <>

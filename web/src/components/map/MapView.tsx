@@ -159,15 +159,26 @@ function Controls({
   }, [map, drawing]);
 
   // Solo rectángulo dibujado = AOI exacto. Sin click→punto 35 km (pisaba el trazo).
+  // Pointer events: Leaflet cancela el ratón sintético del dedo.
   useEffect(() => {
     if (!drawing) return;
     const container = map.getContainer();
+    let activeId: number | null = null;
 
-    const finish = (ev: MouseEvent) => {
+    const latLng = (ev: PointerEvent) =>
+      map.mouseEventToLatLng(ev as unknown as MouseEvent);
+
+    const release = (ev: PointerEvent) => {
+      if (container.hasPointerCapture(ev.pointerId)) {
+        container.releasePointerCapture(ev.pointerId);
+      }
+    };
+
+    const finish = (ev: PointerEvent) => {
       if (!start.current) return;
       const from = start.current;
       start.current = null;
-      const end = map.mouseEventToLatLng(ev);
+      const end = latLng(ev);
       const result = resolveDrawMouseUp(from, end, maxSideKm);
       if (result.kind === "commit") {
         setDraft(null);
@@ -178,30 +189,55 @@ function Controls({
       }
     };
 
-    const onDown = (ev: MouseEvent) => {
-      if (ev.button !== 0) return;
-      // Evitar que el mapa u otros handlers interpreten el gesto.
+    const onDown = (ev: PointerEvent) => {
+      if (ev.button !== 0 || activeId != null) return;
+      const target = ev.target;
+      if (
+        target instanceof Element &&
+        target.closest(".leaflet-control, button, a, input")
+      ) {
+        return;
+      }
       ev.preventDefault();
-      start.current = map.mouseEventToLatLng(ev);
+      ev.stopPropagation();
+      activeId = ev.pointerId;
+      start.current = latLng(ev);
       setDraft(null);
+      try {
+        container.setPointerCapture(ev.pointerId);
+      } catch {
+        /* Si el navegador no captura, el gesto sigue por los listeners de window. */
+      }
     };
-    const onMove = (ev: MouseEvent) => {
-      if (!start.current) return;
-      const ll = map.mouseEventToLatLng(ev);
+    const onMove = (ev: PointerEvent) => {
+      if (ev.pointerId !== activeId || !start.current) return;
+      ev.preventDefault();
+      const ll = latLng(ev);
       setDraft([start.current.lng, start.current.lat, ll.lng, ll.lat]);
     };
-    const onUp = (ev: MouseEvent) => {
-      if (ev.button !== 0) return;
+    const onUp = (ev: PointerEvent) => {
+      if (ev.pointerId !== activeId) return;
+      activeId = null;
+      release(ev);
       finish(ev);
     };
+    const onCancel = (ev: PointerEvent) => {
+      if (ev.pointerId !== activeId) return;
+      activeId = null;
+      start.current = null;
+      setDraft(null);
+      release(ev);
+    };
 
-    container.addEventListener("mousedown", onDown);
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
+    container.addEventListener("pointerdown", onDown, true);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
     return () => {
-      container.removeEventListener("mousedown", onDown);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
+      container.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
     };
   }, [drawing, map, maxSideKm]);
 

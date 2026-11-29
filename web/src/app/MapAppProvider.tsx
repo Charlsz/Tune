@@ -45,6 +45,9 @@ export type MapAppContextValue = {
   setLoading: (v: boolean) => void;
   searchOpen: boolean;
   setSearchOpen: (v: boolean) => void;
+  /** El buscador solo está en pantalla mientras se elige un lugar. */
+  finderOpen: boolean;
+  setFinderOpen: (v: boolean) => void;
   panelOpen: boolean;
   setPanelOpen: (v: boolean) => void;
   fullscreen: boolean;
@@ -90,6 +93,7 @@ export function MapAppProvider({
   const [catalog, setCatalog] = useState<[Scene[], Scene[]]>([[], []]);
   const [loading, setLoading] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
   const [analyzeProgress, setAnalyzeProgress] =
@@ -124,6 +128,7 @@ export function MapAppProvider({
       setDrawing(false);
       setLoading(false);
       setSearchOpen(false);
+      setFinderOpen(false);
       setPanelOpen(true);
       setError("");
       setCatalog([[], []]);
@@ -351,6 +356,10 @@ export function MapAppProvider({
   );
 
   useEffect(() => {
+    if (state.step !== "area") setFinderOpen(false);
+  }, [state.step]);
+
+  useEffect(() => {
     const sync = () => setFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", sync);
     return () => document.removeEventListener("fullscreenchange", sync);
@@ -371,6 +380,8 @@ export function MapAppProvider({
       setLoading,
       searchOpen,
       setSearchOpen,
+      finderOpen,
+      setFinderOpen,
       panelOpen,
       setPanelOpen,
       fullscreen,
@@ -398,6 +409,7 @@ export function MapAppProvider({
       catalog,
       loading,
       searchOpen,
+      finderOpen,
       panelOpen,
       fullscreen,
       analyzeProgress,

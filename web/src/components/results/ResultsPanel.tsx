@@ -83,12 +83,12 @@ export default function ResultsPanel() {
           </div>
 
           <div className={sectionGap}>
-            <p className="m-0 text-[11px] text-fg-soft">Agua nueva (cambio)</p>
+            <p className="m-0 text-[11px] text-fg-muted">Agua nueva (cambio)</p>
             <strong className="mt-1 block text-[22px] font-semibold tracking-[-0.4px] text-ink max-sm:text-[24px]">
               {result.areaKm2.toLocaleString("es", {
                 maximumFractionDigits: 2,
               })}
-              <span className="text-[13px] font-medium tracking-normal text-fg-soft">
+              <span className="text-[13px] font-medium tracking-normal text-fg-muted">
                 {" "}
                 km²
               </span>

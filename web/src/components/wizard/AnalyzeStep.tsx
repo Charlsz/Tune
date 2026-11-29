@@ -46,7 +46,7 @@ export default function AnalyzeStep() {
           </button>
           <button
             type="button"
-            className={btnText}
+            className={`${btnText} min-h-[44px] px-1 text-[13px]`}
             onClick={() => dispatch({ type: "step", step: "scenes" })}
           >
             Cambiar imágenes

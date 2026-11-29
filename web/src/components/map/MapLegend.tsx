@@ -96,7 +96,7 @@ export default function MapLegend({
       role="group"
       aria-label={`Leyenda: ${legend.title}`}
     >
-      <p className="m-0 mb-1.5 text-[10px] font-medium uppercase tracking-[0.06em] text-fg-soft">
+      <p className="m-0 mb-1.5 text-[10px] font-medium uppercase tracking-[0.06em] text-fg-muted">
         {legend.title}
       </p>
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">

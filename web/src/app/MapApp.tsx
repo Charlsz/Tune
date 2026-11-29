@@ -21,11 +21,12 @@ import { useAppPage } from "./useAppPage";
 const MAP_TABS = new Set<string>([paths.map, paths.results, paths.history]);
 
 function MapAppShell() {
-  const { state, panelOpen, error } = useMapApp();
+  const { state, panelOpen, error, finderOpen } = useMapApp();
   const floating = state.variant === "floating";
   const page = useAppPage();
   const { pathname } = useLocation();
-  const belowSearch = page === "map";
+  const belowSearch =
+    page === "map" && state.step === "area" && finderOpen;
 
   if (pathname === "/" || pathname === "") {
     return <Navigate to={paths.map} replace />;
@@ -58,8 +59,8 @@ function MapAppShell() {
       ) : (
         <main
           className={cn(
-            "relative flex overflow-hidden max-sm:flex-col max-sm:overflow-auto",
-            "h-[calc(100dvh-64px)] max-lg:h-[calc(100dvh-72px)] max-sm:h-[calc(100dvh-64px)]",
+            "relative flex overflow-hidden max-sm:flex-col",
+            "h-[calc(100dvh-64px)] min-[640px]:h-[calc(100dvh-72px)] lg:h-[calc(100dvh-64px)]",
           )}
         >
           <PlaceSearch />
@@ -73,6 +74,7 @@ function MapAppShell() {
                     floatingColumnWidth,
                     "absolute rounded-lg border border-panel-border",
                     "max-sm:relative max-sm:top-0 max-sm:left-0 max-sm:order-2 max-sm:max-h-none max-sm:w-full",
+                    "max-sm:flex-1 max-sm:min-h-0 max-sm:overscroll-contain",
                     "max-sm:rounded-none max-sm:border-0 max-sm:shadow-none",
                     belowSearch
                       ? [
@@ -90,7 +92,7 @@ function MapAppShell() {
                     "relative top-0 left-0 order-1 max-h-full w-1/4 min-w-[360px] shrink-0",
                     "rounded-none border-y-0 border-l-0 border-r border-line shadow-none",
                     "max-xl:min-w-[386px]",
-                    "max-sm:order-2 max-sm:max-h-none max-sm:min-w-0 max-sm:w-full max-sm:border-r-0",
+                    "max-sm:order-2 max-sm:max-h-none max-sm:min-h-0 max-sm:min-w-0 max-sm:w-full max-sm:flex-1 max-sm:overscroll-contain max-sm:border-r-0",
                     belowSearch
                       ? "pt-24 max-sm:pt-6 max-[760px]:pt-20"
                       : "pt-6 max-sm:pt-6",

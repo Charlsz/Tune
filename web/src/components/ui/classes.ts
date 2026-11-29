@@ -6,7 +6,7 @@ const btnLayout =
 /** CTA principal (negro, esquina viva). */
 export const btnPrimary = [
   btnLayout,
-  "mt-3 min-h-12 w-full justify-between border border-ink",
+  "mt-3 min-h-[48px] w-full justify-between border border-ink",
   "bg-ink px-4 py-3 text-sm font-medium text-paper",
   "hover:bg-ink hover:opacity-90",
 ].join(" ");
@@ -14,14 +14,14 @@ export const btnPrimary = [
 /** Outline. */
 export const btnOutline = [
   btnLayout,
-  "w-full border border-line bg-paper px-4 py-3 text-[13px] text-ink",
+  "w-full min-h-[44px] border border-line bg-paper px-4 py-3 text-[13px] text-ink",
   "hover:bg-accent-soft",
 ].join(" ");
 
 /** Outline seleccionado. */
 export const btnOutlineSelected = [
   btnLayout,
-  "w-full border border-line-strong bg-accent-soft px-4 py-3 text-[13px] text-ink",
+  "w-full min-h-[44px] border border-line-strong bg-accent-soft px-4 py-3 text-[13px] text-ink",
   "hover:bg-accent-soft",
 ].join(" ");
 
@@ -53,7 +53,7 @@ export const panelTitle =
 export const panelLead = "m-0 text-[12px] leading-snug text-fg-muted";
 
 /** Meta de sesión (11px). */
-export const panelMeta = "m-0 text-[11px] leading-snug text-fg-soft";
+export const panelMeta = "m-0 text-[11px] leading-snug text-fg-muted";
 
 /** Callout product (callout accent-soft). */
 export const panelCallout =

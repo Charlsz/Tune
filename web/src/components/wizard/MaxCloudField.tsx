@@ -15,7 +15,7 @@ export default function MaxCloudField() {
           max={90}
           step={1}
           inputMode="numeric"
-          className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-fg tabular-nums outline-none"
+          className="min-w-0 flex-1 border-0 bg-transparent px-3 py-3 text-fg tabular-nums outline-none max-lg:text-[16px]"
           value={maxCloud}
           onChange={(e) => setMaxCloud(Number(e.target.value))}
         />
