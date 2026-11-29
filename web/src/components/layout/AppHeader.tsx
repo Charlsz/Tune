@@ -122,7 +122,7 @@ export default function AppHeader() {
               className={({ isActive }) =>
                 cn(
                   "inline-flex min-h-[44px] items-center px-3 text-[18px] tracking-[-0.02em] text-ink no-underline",
-                  isActive ? "font-semibold" : "font-medium",
+                  isActive ? "font-extrabold" : "font-medium",
                 )
               }
             >
